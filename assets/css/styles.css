@@ -1,68 +1,133 @@
 
+/* =========================================
+   1. ROOT VARIABLES - LIGHT THEME
+========================================= */
+
 :root {
     color-scheme: light;
 
     --ink: #172b4d;
     --muted: #46566b;
     --accent: #087e8b;
+    --accent-hover: #05636d;
     --surface: #f4f8fb;
+    --background: #ffffff;
     --line: #d8e2eb;
+    --header: #102a43;
     --focus: #f0a202;
+
+    --container-width: 1080px;
+    --card-radius: 0.7rem;
+
+    --shadow: 0 4px 15px rgba(23, 43, 77, 0.08);
+    --transition: 0.3s ease;
 
     font-family: system-ui, -apple-system, BlinkMacSystemFont,
         "Segoe UI", sans-serif;
 }
 
-/* General Reset */
+/* =========================================
+   2. DARK THEME
+========================================= */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --ink: #e8f1f8;
+    --muted: #b4c3d1;
+    --accent: #65d6cb;
+    --accent-hover: #8ce9df;
+    --surface: #19344f;
+    --background: #102a43;
+    --line: #36516b;
+    --header: #081d30;
+    --focus: #ffd166;
+
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+/* =========================================
+   3. GENERAL RESET
+========================================= */
+
 * {
     box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 2rem;
 }
 
 body {
     margin: 0;
-    color: #172b4d;
-    background-color: #ffffff;
+    color: var(--ink);
+    background-color: var(--background);
     line-height: 1.65;
+    transition:
+        background-color var(--transition),
+        color var(--transition);
 }
 
-/* Links */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+/* =========================================
+   4. LINKS
+========================================= */
+
 a {
-    color: #086b78;
+    color: var(--accent);
     text-underline-offset: 0.2em;
+    transition: color var(--transition);
 }
 
 a:hover {
     text-decoration-thickness: 2px;
 }
 
-/* Container */
+/* =========================================
+   5. CONTAINER
+========================================= */
+
 .container {
-    width: min(1080px, calc(100% - 2.5rem));
+    width: min(var(--container-width), calc(100% - 2rem));
     margin-inline: auto;
 }
 
-/* Skip Link */
+/* =========================================
+   6. SKIP LINK
+========================================= */
+
 .skip-link {
     position: absolute;
     top: -5rem;
     left: 1rem;
-    background: #ffffff;
-    color: #172b4d;
+    background: var(--background);
+    color: var(--ink);
     padding: 0.75rem 1rem;
-    z-index: 10;
+    z-index: 100;
 }
 
 .skip-link:focus {
     top: 1rem;
 }
 
-/* Header */
+/* =========================================
+   7. HEADER AND NAVIGATION
+========================================= */
+
 .site-header {
-    background: #102a43;
+    background: var(--header);
     color: #ffffff;
 }
 
@@ -72,9 +137,11 @@ a:hover {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+    flex-wrap: wrap;
 }
 
 /* Logo */
+
 .brand {
     font-size: 1.35rem;
     font-weight: 800;
@@ -86,19 +153,31 @@ a:hover {
     color: #65d6cb;
 }
 
-/* Navigation */
+/* Navigation Links */
+
 .nav-list {
-    display: flex;
-    gap: 1.5rem;
+    display: none;
+    flex-direction: column;
+    gap: 0.3rem;
+    width: 100%;
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0.5rem 0 1rem;
+}
+
+.nav-list.is-open {
+    display: flex;
 }
 
 .nav-list a {
+    display: block;
     color: #ffffff;
     text-decoration: none;
-    padding: 0.5rem 0;
+    padding: 0.5rem;
+}
+
+.nav-list a:hover {
+    color: #65d6cb;
 }
 
 .nav-list a[aria-current="page"] {
@@ -107,18 +186,23 @@ a:hover {
     text-underline-offset: 0.45rem;
 }
 
-/* Navigation Button */
+/* Navigation Toggle */
+
 .nav-toggle {
-    display: none;
+    display: block;
     background: transparent;
     color: #ffffff;
     border: 1px solid #8ba4ba;
     border-radius: 0.4rem;
     padding: 0.45rem 0.7rem;
     font-size: 1.2rem;
+    cursor: pointer;
 }
 
-/* Screen Reader Text */
+/* =========================================
+   8. SCREEN READER TEXT
+========================================= */
+
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -131,7 +215,10 @@ a:hover {
     border: 0;
 }
 
-/* Hero Section */
+/* =========================================
+   9. HERO SECTION
+========================================= */
+
 .hero {
     padding: clamp(4rem, 10vw, 8rem) 0 5rem;
     max-width: 760px;
@@ -141,7 +228,7 @@ a:hover {
     font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 0.12em;
-    color: #087e8b;
+    color: var(--accent);
 }
 
 h1,
@@ -150,27 +237,27 @@ h3 {
     line-height: 1.2;
 }
 
-/* Main Heading */
 h1 {
     font-size: clamp(2.5rem, 7vw, 4.7rem);
     margin: 0.4rem 0 1rem;
     letter-spacing: -0.04em;
 }
 
-/* Corrected Name Colour */
 .hero h1 span {
-    color: #087e8b;
+    color: var(--accent);
 }
 
-/* Hero Description */
 .hero-copy,
 .page-heading > p:last-child {
-    font-size: 1.15rem;
-    color: #46566b;
+    font-size: clamp(1rem, 2vw, 1.15rem);
+    color: var(--muted);
     max-width: 650px;
 }
 
-/* Buttons */
+/* =========================================
+   10. BUTTONS
+========================================= */
+
 .actions {
     display: flex;
     flex-wrap: wrap;
@@ -180,34 +267,43 @@ h1 {
 
 .button {
     display: inline-block;
-    background: #05636d;
+    background: var(--accent-hover);
     color: #ffffff;
-    border: 2px solid #05636d;
+    border: 2px solid var(--accent-hover);
     border-radius: 0.45rem;
     padding: 0.7rem 1.1rem;
     font: inherit;
     font-weight: 700;
     text-decoration: none;
     cursor: pointer;
+    transition:
+        background-color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
 }
 
 .button:hover {
     background: #044d55;
     border-color: #044d55;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
 }
 
 .button-secondary {
-    background: #ffffff;
-    color: #086b78;
-    border-color: #086b78;
+    background: var(--background);
+    color: var(--accent);
+    border-color: var(--accent);
 }
 
 .button-secondary:hover {
-    background: #eaf6f6;
-    color: #064d55;
+    background: var(--surface);
+    color: var(--ink);
 }
 
-/* Sections */
+/* =========================================
+   11. SECTIONS
+========================================= */
+
 .section {
     padding: 2rem 0 3rem;
 }
@@ -217,20 +313,32 @@ h1 {
     font-size: 1.8rem;
 }
 
-/* Cards */
+/* =========================================
+   12. ADVANCED CSS GRID - CARDS
+========================================= */
+
 .cards {
     display: grid;
-    grid-template-columns:
-        repeat(auto-fit, minmax(min(100%, 230px), 1fr));
-    gap: 1rem;
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
 }
 
 .card {
     border: 1px solid var(--line);
-    border-radius: 0.7rem;
+    border-radius: var(--card-radius);
     padding: 1.3rem;
     background: var(--surface);
-    color: #172b4d;
+    color: var(--ink);
+    box-shadow: var(--shadow);
+    transition:
+        transform var(--transition),
+        box-shadow var(--transition),
+        background-color var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(23, 43, 77, 0.12);
 }
 
 .card h2,
@@ -238,7 +346,10 @@ h1 {
     margin-top: 0.2rem;
 }
 
-/* Inner Pages */
+/* =========================================
+   13. INNER PAGES
+========================================= */
+
 .page {
     padding-top: 3.5rem;
     padding-bottom: 5rem;
@@ -253,19 +364,28 @@ h1 {
     font-size: clamp(2.5rem, 6vw, 3.8rem);
 }
 
-/* Secondary Text */
+/* =========================================
+   14. SECONDARY TEXT
+========================================= */
+
 .muted,
 .form-field small,
 .form-note {
-    color: #46566b;
+    color: var(--muted);
 }
 
-/* Contact Form */
+/* =========================================
+   15. CONTACT FORM
+========================================= */
+
 .form-wrap {
+    width: 100%;
     max-width: 680px;
     border: 1px solid var(--line);
-    border-radius: 0.7rem;
+    border-radius: var(--card-radius);
     padding: clamp(1rem, 4vw, 2rem);
+    background: var(--surface);
+    box-shadow: var(--shadow);
 }
 
 .form-field {
@@ -282,20 +402,19 @@ h1 {
 .form-field textarea {
     width: 100%;
     font: inherit;
-    color: #172b4d;
-    border: 1px solid #8193a5;
+    color: var(--ink);
+    border: 1px solid var(--line);
     border-radius: 0.35rem;
     padding: 0.7rem;
-    background: #ffffff;
+    background: var(--background);
+    transition:
+        border-color var(--transition),
+        background-color var(--transition);
 }
 
-.form-field input:focus,
-.form-field textarea:focus,
-.button:focus-visible,
-a:focus-visible,
-.nav-toggle:focus-visible {
-    outline: 3px solid #f0a202;
-    outline-offset: 3px;
+.form-field textarea {
+    min-height: 140px;
+    resize: vertical;
 }
 
 .form-field small {
@@ -307,9 +426,12 @@ a:focus-visible,
     font-size: 0.9rem;
 }
 
-/* Footer */
+/* =========================================
+   16. FOOTER
+========================================= */
+
 .site-footer {
-    background: #102a43;
+    background: var(--header);
     color: #e8f1f8;
     padding: 1.4rem 0;
 }
@@ -319,41 +441,78 @@ a:focus-visible,
     font-size: 0.9rem;
 }
 
-/* Mobile Responsive Design */
-@media (max-width: 650px) {
+/* =========================================
+   17. FOCUS AND ACCESSIBILITY
+========================================= */
+
+.form-field input:focus-visible,
+.form-field textarea:focus-visible,
+.button:focus-visible,
+a:focus-visible,
+.nav-toggle:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   18. TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (min-width: 650px) {
 
     .nav {
-        flex-wrap: wrap;
-        padding: 0.7rem 0;
+        flex-wrap: nowrap;
     }
 
     .nav-toggle {
-        display: block;
+        display: none;
     }
 
     .nav-list {
-        display: none;
-        flex-direction: column;
-        gap: 0.3rem;
-        width: 100%;
-        padding: 0.5rem 0 1rem;
-    }
-
-    .nav-list.is-open {
         display: flex;
+        flex-direction: row;
+        align-items: center;
+        width: auto;
+        gap: 1.5rem;
+        padding: 0;
     }
 
     .nav-list a {
-        display: block;
-        padding: 0.5rem;
+        padding: 0.5rem 0;
     }
 
-    .hero {
+    .cards {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+/* =========================================
+   19. DESKTOP RESPONSIVE DESIGN
+========================================= */
+
+@media (min-width: 1000px) {
+
+    .cards {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .section {
+        padding: 3rem 0 4rem;
+    }
+
+    .page {
         padding-top: 4rem;
     }
 }
 
-/* Reduced Motion Accessibility */
+/* =========================================
+   20. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
 
     html {
@@ -366,5 +525,34 @@ a:focus-visible,
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Theme Toggle Button */
+
+.theme-toggle {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid #8ba4ba;
+    border-radius: 0.4rem;
+    padding: 0.5rem 0.8rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color var(--transition);
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.theme-toggle:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+}
+
+@media (max-width: 649px) {
+    .theme-toggle {
+        margin-bottom: 0.8rem;
     }
 }
